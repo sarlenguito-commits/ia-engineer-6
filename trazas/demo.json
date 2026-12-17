@@ -1,0 +1,96 @@
+{
+  "generada": "2026-12-17T09:53:43",
+  "modelo": "claude-haiku-5-5",
+  "origen": "corrida real",
+  "configuracion": {
+    "max_pasos": 6,
+    "max_revisiones": 1,
+    "recursion_limit": 40,
+    "recursion_especialista": 12
+  },
+  "pregunta": "Buscá en los apuntes cómo se define el F1-Score y calculalo para un sistema con precisión 0,43 y recall 1,00.",
+  "respuesta": "El F1-Score es la media armónica entre precisión y recall, y se calcula con F1 = 2 × precisión × recall / (precisión + recall). Si cualquiera de las dos métricas vale 0, el F1 también vale 0 (`metricas-de-recuperacion.md`, sección \"F1-Score\"). Con precisión 0,43 y recall 1,00, el F1-Score es **0,601**.",
+  "terminado": true,
+  "validada": true,
+  "observaciones": "1. Partes: responde la definición (media armónica, fórmula) y el cálculo con precisión 0,43 y recall 1,00. Cumple. 2. Cita: usa datos de metricas-de-recuperacion.md, nombrado en la respuesta; el investigador nombró el mismo archivo. Cumple. 3. Cifra: 0,601 coincide con el analista (0,6014 redondeado). Cumple. 4. No agrega cifras ajenas a los aportes: solo aparecen 0,43, 1,00 y 0 (caso borde del apunte). Cumple.",
+  "pasos": [
+    {
+      "nodo": "supervisor",
+      "detalle": "decide investigador: Falta el dato de los apuntes sobre cómo se define el F1-Score; el cálculo se hará después.",
+      "ms": 1889.4
+    },
+    {
+      "nodo": "investigador",
+      "detalle": "**F1-Score** (apunte `metricas-de-recuperacion.md`, sección \"F1-Score\")\n\n- **Definición:** el F1-Score es la media armónica entre precisión y recall. Resume el rendimiento en un único número y es útil cuando no se puede permitir ni demasiada relevancia baja ni demasiada omisión de datos. Como es una media armónica, un valor muy bajo en cualquiera de las dos métricas arrastra el resultado hacia abajo, a diferencia de un promedio simple.\n- **Fórmula:** F1 = 2 × precisión × recall / (precisión + recall)\n- **Casos borde que indica el apunte:** si cualquiera de las dos métricas es 0, el F1 vale 0.\n\nLa misma idea aparece en la sección \"Síntesis\" del mismo archivo: el F1-Score resume precisión (Precision@k, cuánto ruido acompaña al contexto) y recall (Recall@k, si llega el contexto necesario).\n\nLos resultados no incluyen número de página, así que la referencia exacta es el archivo y la sección indicados.",
+      "ms": 3517.7
+    },
+    {
+      "nodo": "supervisor",
+      "detalle": "decide analista: Sin motivo informado.",
+      "ms": 1356.4
+    },
+    {
+      "nodo": "analista",
+      "detalle": "El F1-Score con precisión = 0,43 y recall = 1,00 es **0,601**.\n\nHerramienta usada: `calcular_metricas` (fórmula F1 = 2 × precisión × recall / (precisión + recall)), con precisión = 0,43 y recall = 1,00. El resultado devuelto fue 0,6014, redondeado a tres decimales.\n\nFuente de la fórmula: `metricas-de-recuperacion.md`, sección \"F1-Score\".",
+      "ms": 2332.0
+    },
+    {
+      "nodo": "supervisor",
+      "detalle": "decide sintesis: Ambas partes de la pregunta tienen aporte: la definición con fuente (metricas-de-recuperacion.md, sección F1-Score) del investigador y el cálculo F1 ≈ 0,601 del analista, con los datos de los apuntes y las cifras verificadas por herramienta.",
+      "ms": 1309.1
+    },
+    {
+      "nodo": "sintesis",
+      "detalle": "El F1-Score es la media armónica entre precisión y recall, y se calcula con F1 = 2 × precisión × recall / (precisión + recall). Si cualquiera de las dos métricas vale 0, el F1 también vale 0 (`metricas-de-recuperacion.md`, sección \"F1-Score\"). Con precisión 0,43 y recall 1,00, el F1-Score es **0,601**.",
+      "ms": 2388.8
+    },
+    {
+      "nodo": "validacion",
+      "detalle": "aprobada: 1. Partes: responde la definición (media armónica, fórmula) y el cálculo con precisión 0,43 y recall 1,00. Cumple. 2. Cita: usa datos de metricas-de-recuperacion.md, nombrado en la respuesta; el investigador nombró el mismo archivo. Cumple. 3. Cifra: 0,601 coincide con el analista (0,6014 redondeado). Cumple. 4. No agrega cifras ajenas a los aportes: solo aparecen 0,43, 1,00 y 0 (caso borde del apunte). Cumple.",
+      "ms": 1718.0
+    }
+  ],
+  "decisiones": [
+    {
+      "paso": 1,
+      "siguiente": "investigador",
+      "instruccion": "Buscá en los apuntes del curso la definición de F1-Score (con su fórmula) e indicá la fuente exacta (apunte, sección o página). No calcules nada.",
+      "motivo": "Falta el dato de los apuntes sobre cómo se define el F1-Score; el cálculo se hará después."
+    },
+    {
+      "paso": 2,
+      "siguiente": "analista",
+      "instruccion": "Calcular F1 = 2 × precisión × recall / (precisión + recall) con precisión = 0,43 y recall = 1,00. Informar el resultado con dos o tres decimales.",
+      "motivo": "Sin motivo informado."
+    },
+    {
+      "paso": 3,
+      "siguiente": "sintesis",
+      "instruccion": "",
+      "motivo": "Ambas partes de la pregunta tienen aporte: la definición con fuente (metricas-de-recuperacion.md, sección F1-Score) del investigador y el cálculo F1 ≈ 0,601 del analista, con los datos de los apuntes y las cifras verificadas por herramienta."
+    }
+  ],
+  "aportes": [
+    {
+      "agente": "investigador",
+      "instruccion": "Buscá en los apuntes del curso la definición de F1-Score (con su fórmula) e indicá la fuente exacta (apunte, sección o página). No calcules nada.",
+      "resultado": "**F1-Score** (apunte `metricas-de-recuperacion.md`, sección \"F1-Score\")\n\n- **Definición:** el F1-Score es la media armónica entre precisión y recall. Resume el rendimiento en un único número y es útil cuando no se puede permitir ni demasiada relevancia baja ni demasiada omisión de datos. Como es una media armónica, un valor muy bajo en cualquiera de las dos métricas arrastra el resultado hacia abajo, a diferencia de un promedio simple.\n- **Fórmula:** F1 = 2 × precisión × recall / (precisión + recall)\n- **Casos borde que indica el apunte:** si cualquiera de las dos métricas es 0, el F1 vale 0.\n\nLa misma idea aparece en la sección \"Síntesis\" del mismo archivo: el F1-Score resume precisión (Precision@k, cuánto ruido acompaña al contexto) y recall (Recall@k, si llega el contexto necesario).\n\nLos resultados no incluyen número de página, así que la referencia exacta es el archivo y la sección indicados.",
+      "paso": 1,
+      "revision": 1
+    },
+    {
+      "agente": "analista",
+      "instruccion": "Calcular F1 = 2 × precisión × recall / (precisión + recall) con precisión = 0,43 y recall = 1,00. Informar el resultado con dos o tres decimales.",
+      "resultado": "El F1-Score con precisión = 0,43 y recall = 1,00 es **0,601**.\n\nHerramienta usada: `calcular_metricas` (fórmula F1 = 2 × precisión × recall / (precisión + recall)), con precisión = 0,43 y recall = 1,00. El resultado devuelto fue 0,6014, redondeado a tres decimales.\n\nFuente de la fórmula: `metricas-de-recuperacion.md`, sección \"F1-Score\".",
+      "paso": 2,
+      "revision": 1
+    }
+  ],
+  "validaciones": [
+    {
+      "revision": 1,
+      "aprobada": true,
+      "observaciones": "1. Partes: responde la definición (media armónica, fórmula) y el cálculo con precisión 0,43 y recall 1,00. Cumple. 2. Cita: usa datos de metricas-de-recuperacion.md, nombrado en la respuesta; el investigador nombró el mismo archivo. Cumple. 3. Cifra: 0,601 coincide con el analista (0,6014 redondeado). Cumple. 4. No agrega cifras ajenas a los aportes: solo aparecen 0,43, 1,00 y 0 (caso borde del apunte). Cumple."
+    }
+  ]
+}

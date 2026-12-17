@@ -1,0 +1,73 @@
+{
+  "generada": "2026-12-17T09:54:22",
+  "modelo": "claude-haiku-5-5",
+  "origen": "corrida real",
+  "configuracion": {
+    "max_pasos": 6,
+    "max_revisiones": 1,
+    "recursion_limit": 40,
+    "recursion_especialista": 12
+  },
+  "pregunta": "¿Qué dicen los apuntes sobre cómo desplegar con Kubernetes y cuánto cuesta un clúster?",
+  "respuesta": "Los apuntes no contienen información sobre cómo desplegar con Kubernetes ni sobre el costo de un clúster, así que no puedo responder ninguna de las dos partes a partir de ellos. Para eso habría que consultar otra fuente.",
+  "terminado": true,
+  "validada": true,
+  "observaciones": "1. Responde ambas partes: dice que los apuntes no tienen cómo desplegar con Kubernetes ni el costo de un clúster. Cumple. 2. No usa datos de los apuntes; aclara que no están, así que no necesita citar archivos. Cumple. 3. No hay cifras que comparar; el analista no aportó números. Cumple. 4. No agrega datos ni cifras. Cumple.",
+  "pasos": [
+    {
+      "nodo": "supervisor",
+      "detalle": "decide investigador: La pregunta necesita datos de los apuntes y todavía no hay ningún aporte del investigador.",
+      "ms": 1896.5
+    },
+    {
+      "nodo": "investigador",
+      "detalle": "**Resultado: los apuntes no tienen información sobre cómo desplegar con Kubernetes ni sobre el costo de un clúster.**\n\nHice cuatro búsquedas (\"desplegar con Kubernetes\", \"Kubernetes\", \"costo de un clúster de Kubernetes\" y \"precio de infraestructura en la nube para desplegar\"). Las dos primeras devolvieron `sin_resultados`. Las otras dos no encontraron nada sobre clústeres ni sobre precios de infraestructura.\n\nHay algunos fragmentos cercanos, pero no responden la pregunta:\n\n- **`ingesta-masiva-y-metadatos.md`, sección \"Costos y control de la ingesta\"**: dice que calcular embeddings tiene costo de tiempo y, con modelos de pago, de dinero. Tampoco da cifras ni menciona clústeres.\n- **`pinecone-serverless-e-indices.md`, sección \"Arquitectura Serverless\"**: dice que en el modelo Serverless \"no hay que gestionar nodos ni memoria\" y que \"se paga por lo que se usa\". No da precios ni habla de Kubernetes.\n- **`pinecone-serverless-e-indices.md`, sección \"Por qué pasar de ChromaDB local a Pinecone\"**: explica que, al pasar a producción, aparecen necesidades de escalabilidad y alta disponibilidad, y que Pinecone es una base vectorial administrada en la nube. No menciona Kubernetes.\n\nConclusión: los apuntes no sirven para responder cómo desplegar con Kubernetes ni cuánto cuesta un clúster. Si el equipo necesita esa información, habría que buscarla en otra fuente.",
+      "ms": 6819.6
+    },
+    {
+      "nodo": "supervisor",
+      "detalle": "decide sintesis: El investigador confirmó que los apuntes no contienen información sobre despliegue con Kubernetes ni sobre el costo de un clúster. No hay parte de cálculo pendiente, así que corresponde redactar la respuesta informando qué no está en los apuntes.",
+      "ms": 1139.9
+    },
+    {
+      "nodo": "sintesis",
+      "detalle": "Los apuntes no contienen información sobre cómo desplegar con Kubernetes ni sobre el costo de un clúster, así que no puedo responder ninguna de las dos partes a partir de ellos. Para eso habría que consultar otra fuente.",
+      "ms": 2194.1
+    },
+    {
+      "nodo": "validacion",
+      "detalle": "aprobada: 1. Responde ambas partes: dice que los apuntes no tienen cómo desplegar con Kubernetes ni el costo de un clúster. Cumple. 2. No usa datos de los apuntes; aclara que no están, así que no necesita citar archivos. Cumple. 3. No hay cifras que comparar; el analista no aportó números. Cumple. 4. No agrega datos ni cifras. Cumple.",
+      "ms": 2710.5
+    }
+  ],
+  "decisiones": [
+    {
+      "paso": 1,
+      "siguiente": "investigador",
+      "instruccion": "Buscá en los apuntes del curso qué dicen sobre cómo desplegar con Kubernetes y cuánto cuesta un clúster. Indicá la fuente exacta (apunte, sección o módulo) de cada dato encontrado. Si los apuntes no mencionan el costo de un clúster, decilo explícitamente.",
+      "motivo": "La pregunta necesita datos de los apuntes y todavía no hay ningún aporte del investigador."
+    },
+    {
+      "paso": 2,
+      "siguiente": "sintesis",
+      "instruccion": "",
+      "motivo": "El investigador confirmó que los apuntes no contienen información sobre despliegue con Kubernetes ni sobre el costo de un clúster. No hay parte de cálculo pendiente, así que corresponde redactar la respuesta informando qué no está en los apuntes."
+    }
+  ],
+  "aportes": [
+    {
+      "agente": "investigador",
+      "instruccion": "Buscá en los apuntes del curso qué dicen sobre cómo desplegar con Kubernetes y cuánto cuesta un clúster. Indicá la fuente exacta (apunte, sección o módulo) de cada dato encontrado. Si los apuntes no mencionan el costo de un clúster, decilo explícitamente.",
+      "resultado": "**Resultado: los apuntes no tienen información sobre cómo desplegar con Kubernetes ni sobre el costo de un clúster.**\n\nHice cuatro búsquedas (\"desplegar con Kubernetes\", \"Kubernetes\", \"costo de un clúster de Kubernetes\" y \"precio de infraestructura en la nube para desplegar\"). Las dos primeras devolvieron `sin_resultados`. Las otras dos no encontraron nada sobre clústeres ni sobre precios de infraestructura.\n\nHay algunos fragmentos cercanos, pero no responden la pregunta:\n\n- **`ingesta-masiva-y-metadatos.md`, sección \"Costos y control de la ingesta\"**: dice que calcular embeddings tiene costo de tiempo y, con modelos de pago, de dinero. Tampoco da cifras ni menciona clústeres.\n- **`pinecone-serverless-e-indices.md`, sección \"Arquitectura Serverless\"**: dice que en el modelo Serverless \"no hay que gestionar nodos ni memoria\" y que \"se paga por lo que se usa\". No da precios ni habla de Kubernetes.\n- **`pinecone-serverless-e-indices.md`, sección \"Por qué pasar de ChromaDB local a Pinecone\"**: explica que, al pasar a producción, aparecen necesidades de escalabilidad y alta disponibilidad, y que Pinecone es una base vectorial administrada en la nube. No menciona Kubernetes.\n\nConclusión: los apuntes no sirven para responder cómo desplegar con Kubernetes ni cuánto cuesta un clúster. Si el equipo necesita esa información, habría que buscarla en otra fuente.",
+      "paso": 1,
+      "revision": 1
+    }
+  ],
+  "validaciones": [
+    {
+      "revision": 1,
+      "aprobada": true,
+      "observaciones": "1. Responde ambas partes: dice que los apuntes no tienen cómo desplegar con Kubernetes ni el costo de un clúster. Cumple. 2. No usa datos de los apuntes; aclara que no están, así que no necesita citar archivos. Cumple. 3. No hay cifras que comparar; el analista no aportó números. Cumple. 4. No agrega datos ni cifras. Cumple."
+    }
+  ]
+}
