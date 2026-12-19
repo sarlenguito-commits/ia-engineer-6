@@ -9,6 +9,7 @@ from herramientas import (
     calcular,
     calcular_metricas,
     cargar_indice,
+    cargar_secciones,
     tokenizar,
 )
 
@@ -52,6 +53,13 @@ async def test_los_guiones_tipograficos_separan_palabras(consulta):
     assert resultado["resultados"][0]["fuente"] == "metricas-de-recuperacion.md"
 
 
+@pytest.mark.parametrize("consulta", ["top-k recomendado", "top_k recomendado", "top k recomendado"])
+async def test_top_k_se_encuentra_con_guion_o_guion_bajo(consulta):
+    cargar_indice.cache_clear()
+    resultado = await buscar_en_apuntes.ainvoke({"consulta": consulta})
+    assert "El valor de top_k" in [r["seccion"] for r in resultado["resultados"]]
+
+
 async def test_busca_y_devuelve_fuente_seccion_y_texto(apuntes):
     resultado = await buscar_en_apuntes.ainvoke({"consulta": "media armónica del F1-Score"})
     primero = resultado["resultados"][0]
@@ -82,10 +90,14 @@ async def test_max_resultados_fuera_de_rango(apuntes, cantidad):
 
 
 async def test_texto_largo_se_recorta(apuntes, tmp_path):
-    (tmp_path / "largo.md").write_text("# L\n\n## Tema\n" + "palabra " * 300, encoding="utf-8")
+    (tmp_path / "largo.md").write_text("# L\n\n## Tema\n" + "palabra " * 600, encoding="utf-8")
     cargar_indice.cache_clear()
     resultado = await buscar_en_apuntes.ainvoke({"consulta": "palabra"})
     assert len(resultado["resultados"][0]["texto"]) == herramientas.MAX_TEXTO
+
+
+def test_ninguna_seccion_de_los_apuntes_reales_se_recorta():
+    assert max(len(s["texto"]) for s in cargar_secciones(herramientas.DATA_DIR)) <= herramientas.MAX_TEXTO
 
 
 async def test_los_apuntes_reales_responden_por_el_f1():

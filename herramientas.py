@@ -17,7 +17,7 @@ logger = logging.getLogger("orquestador")
 
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
-MAX_TEXTO = 700
+MAX_TEXTO = 1500
 CIFRAS = 10
 STOPWORDS = frozenset(
     "a al ante como con cual cuando de del desde donde el ella en entre es esta este esto la las le les lo los mas me mi "
@@ -76,7 +76,7 @@ class EntradaCalculo(BaseModel):
 def tokenizar(texto: str) -> list[str]:
     separado = unicodedata.normalize("NFKD", texto.lower())
     sin_tildes = "".join(c for c in separado if not unicodedata.combining(c))
-    return [p for p in re.findall(r"[a-z0-9_]+", sin_tildes) if p not in STOPWORDS]
+    return [p for p in re.findall(r"[a-z0-9]+", sin_tildes) if p not in STOPWORDS]
 
 
 def cargar_secciones(data_dir: Path) -> list[dict[str, str]]:

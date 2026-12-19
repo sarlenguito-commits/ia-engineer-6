@@ -209,6 +209,12 @@ con 4000 expresiones al azar comparadas contra Python y la búsqueda con 1500 te
 pruebas mostraron que un tope de 100 en el exponente rechazaba cuentas comunes como 1.01 ** 365 y obligaba al modelo a
 partir la potencia; se sacó, y un resultado demasiado grande ahora devuelve un error que lo explica.
 
+El 19/12/2026, después de todas esas corridas, se probaron preguntas cuya respuesta está al final de una sección larga de
+los apuntes, y aparecieron dos defectos de la búsqueda. Cada resultado se cortaba a 700 caracteres, así que el sistema
+decía que un dato no estaba cuando sí estaba; ahora las secciones llegan enteras (límite de 1500). Y "top-k" no encontraba
+"top_k", porque el guion bajo no separaba palabras. Con los dos arreglos, cuatro preguntas de ese tipo, la de la
+demostración y la de Kubernetes se respondieron bien y se aprobaron. Las trazas guardadas son anteriores a estos arreglos.
+
 ## Tests
 
 No usan red ni claves: el modelo se simula con un guion (`modelo_simulado.py`).
@@ -217,7 +223,7 @@ No usan red ni claves: el modelo se simula con un guion (`modelo_simulado.py`).
 uv run python -m pytest -q
 ```
 
-160 tests: herramientas, estado, supervisor y validación, grafo completo (flujo, refinamiento, tope de pasos, corrección
+164 tests: herramientas, estado, supervisor y validación, grafo completo (flujo, refinamiento, tope de pasos, corrección
 después de un rechazo en el tope, revisiones, límites de recursión, respuestas cortadas por tokens, errores de la API,
 contexto de cada especialista), configuración, programa principal, notebook y trazas guardadas. `MAX_PASOS`,
 `MAX_REVISIONES` y `RECURSION_LIMIT` tienen test en el valor justo y uno afuera, y la fórmula de `RECURSION_LIMIT` se
